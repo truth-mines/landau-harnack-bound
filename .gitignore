@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+landau-certificate-051-1.0.0.zip
+landau-certificate-051/
+report.json

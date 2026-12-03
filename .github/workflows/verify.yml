@@ -1,0 +1,48 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      verify_zenodo_archive:
+        description: "Download Wikström's 3.06 GiB Zenodo archive (doi:10.5281/zenodo.22849858) and run full archive verification"
+        type: boolean
+        default: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run scalar exact-rational verifier and negative controls
+        run: |
+          set -euo pipefail
+          python3 verify.py
+
+      - name: Run independent exact-rational verifier self-test
+        run: |
+          set -euo pipefail
+          python3 -I independent.py --self-test
+
+      - name: Run unit and synthetic-archive tests
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest -v test_verify.py
+
+      - name: Download and verify pinned Zenodo archive (optional manual dispatch)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_zenodo_archive }}
+        run: |
+          set -euo pipefail
+          curl -fSL -o landau-certificate-051-1.0.0.zip \
+            "https://zenodo.org/records/22849858/files/landau-certificate-051-1.0.0.zip?download=1"
+          echo "e2ddbefbdc299389745c2eb7a3b37c09a3bcd3531ac0ac4f4649909b8a266bbf  landau-certificate-051-1.0.0.zip" | sha256sum -c -
+          python3 verify.py --archive landau-certificate-051-1.0.0.zip
+          python3 -I independent.py --archive landau-certificate-051-1.0.0.zip

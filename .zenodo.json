@@ -1,0 +1,75 @@
+{
+  "title": "Lower Bound L >= B_infinity > 2041/4000 = 0.51025 for Landau's Constant via Half-Plane Harnack Monotonicity (Exact-Rational Verifiers)",
+  "description": "Standalone exact-rational verification software proving L >= B_infinity > 2041/4000 = 0.51025 for Landau's constant L and the locally univalent Bloch constant B_infinity. Using half-plane Harnack monotonicity on U_phi(w) = 2 log|1 + w| - Re log f'(e^{i phi} w / (1 + w)), the proof extends the derivative excess certified inside [1/10, 7/10] across all 776 sources and 1,179 leaves of Frank Wikstrom's published certificate archive (arXiv:2609.23236v1, Zenodo doi:10.5281/zenodo.22849858, MIT License) uniformly onto [7/10, 1). This raises Wikstrom's baseline lower bound 0.5100305329006052... by more than 2.194e-4 without re-solving any linear program. Two independent standard-library Python 3 verifiers (verify.py and independent.py) check the pinned archive SHA-256 digest (e2ddbefbdc299389745c2eb7a3b37c09a3bcd3531ac0ac4f4649909b8a266bbf), all 776 source SHA-256 digests and radial grids (17,852 IEEE-754 binary64 dyadics inside [1/10, 7/10]), all 1,179 leaf shifts and Arb lower endpoints across 12 shard logs, exact rational enclosures of A(s) and J(s), the shifted-disk derivative identity, and 9 + 39 adversarial negative controls. Wikstrom's 3.06 GiB Zenodo archive is not redistributed in this repository; users fetch it directly from doi:10.5281/zenodo.22849858.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Landau's constant",
+    "locally univalent Bloch constant",
+    "Harnack inequality",
+    "geometric function theory",
+    "complex analysis",
+    "computer-assisted proof",
+    "exact rational arithmetic",
+    "interval arithmetic",
+    "Arb"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.22849858",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22849857",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2609.23236",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TC.2017.2690633",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02789045",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02788763",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1992-1055809-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2371689",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1938-1501949-2",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01187791",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

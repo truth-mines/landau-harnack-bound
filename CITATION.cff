@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this verification software, please cite it using the metadata below."
+title: "A Lower Bound of 0.51025 for Landau's Constant via Half-Plane Harnack Monotonicity"
+type: software
+authors:
+  - family-names: Tanaka
+    given-names: Toru
+    orcid: "https://orcid.org/0009-0000-1892-9641"
+repository-code: "https://github.com/truth-mines/landau-harnack-bound"
+license: MIT
+keywords:
+  - Landau's constant
+  - locally univalent Bloch constant
+  - Harnack inequality
+  - geometric function theory
+  - computer-assisted proof
+  - exact rational arithmetic
+references:
+  - type: article
+    title: "A computer-assisted lower bound for Landau's constant"
+    authors:
+      - family-names: Wikström
+        given-names: Frank
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2609.23236v1"
+  - type: dataset
+    title: "Certificate archive for: A computer-assisted lower bound for Landau's constant"
+    authors:
+      - family-names: Wikström
+        given-names: Frank
+    year: 2026
+    doi: 10.5281/zenodo.22849858
+    license: MIT
